@@ -1,0 +1,123 @@
+flowchart TD
+
+subgraph CU["calcular_utilidad"]
+    CU_A([Inicio]) --> CU_B[Recibe producto y unidades]
+    CU_B --> CU_C[Calcular: precio - costo multiplicado por unidades]
+    CU_C --> CU_D([Retorna resultado numerico])
+end
+
+subgraph IP["ingresar_producto"]
+    IP_A([Inicio]) --> IP_B[Pedir clave]
+    IP_B --> IP_C{¿Clave vacía?}
+    IP_C -- Sí --> IP_B
+    IP_C -- No --> IP_D{¿Clave ya existe en inventario?}
+    IP_D -- Sí --> IP_B
+    IP_D -- No --> IP_E[Pedir nombre]
+    IP_E --> IP_F[Pedir cantidad]
+    IP_F --> IP_G{¿Es número entero válido y >= 0?}
+    IP_G -- No --> IP_F
+    IP_G -- Sí --> IP_H[Pedir costo]
+    IP_H --> IP_I{¿Es número válido y >= 0?}
+    IP_I -- No --> IP_H
+    IP_I -- Sí --> IP_J[Pedir precio de venta]
+    IP_J --> IP_K{¿Es número válido y >= 0?}
+    IP_K -- No --> IP_J
+    IP_K -- Sí --> IP_L[Crear objeto Producto]
+    IP_L --> IP_M[Agregar producto al inventario]
+    IP_M --> IP_N[Imprimir confirmación]
+    IP_N --> IP_O([Retorna el objeto Producto creado])
+end
+
+subgraph QP["quitar_producto"]
+    QP_A([Inicio]) --> QP_B[Pedir clave a eliminar]
+    QP_B --> QP_C[Buscar producto con esa clave]
+    QP_C --> QP_D{¿Se encontró?}
+    QP_D -- No --> QP_E[Imprimir: no se encontró]
+    QP_E --> QP_F([Retorna False])
+    QP_D -- Sí --> QP_G[Pedir confirmación s/n]
+    QP_G --> QP_H{¿Confirmó con 's'?}
+    QP_H -- Sí --> QP_I[Eliminar producto del inventario]
+    QP_I --> QP_J[Imprimir: eliminado correctamente]
+    QP_J --> QP_K2([Retorna True])
+    QP_H -- No --> QP_K[Imprimir: eliminación cancelada]
+    QP_K --> QP_F2([Retorna False])
+end
+
+subgraph MP["modificar_producto"]
+    MP_A([Inicio]) --> MP_B[Pedir clave a modificar]
+    MP_B --> MP_C[Buscar producto con esa clave]
+    MP_C --> MP_D{¿Se encontró?}
+    MP_D -- No --> MP_E[Imprimir: no se encontró]
+    MP_E --> MP_F([Retorna False])
+    MP_D -- Sí --> MP_G[Mostrar datos actuales del producto]
+    MP_G --> MP_H[Pedir nuevo nombre]
+    MP_H --> MP_I{¿Campo no vacío?}
+    MP_I -- Sí --> MP_J[Actualizar nombre]
+    MP_I -- No --> MP_K
+    MP_J --> MP_K[Pedir nueva cantidad]
+    MP_K --> MP_L{¿Campo no vacío?}
+    MP_L -- No --> MP_P
+    MP_L -- Sí --> MP_M{¿Es entero válido y >= 0?}
+    MP_M -- Sí --> MP_N[Actualizar cantidad]
+    MP_M -- No --> MP_O[Imprimir error, conservar anterior]
+    MP_N --> MP_P[Pedir nuevo costo]
+    MP_O --> MP_P
+    MP_P --> MP_Q{¿Campo no vacío?}
+    MP_Q -- No --> MP_U
+    MP_Q -- Sí --> MP_R{¿Es número válido y >= 0?}
+    MP_R -- Sí --> MP_S[Actualizar costo]
+    MP_R -- No --> MP_T[Imprimir error, conservar anterior]
+    MP_S --> MP_U[Pedir nuevo precio]
+    MP_T --> MP_U
+    MP_U --> MP_V{¿Campo no vacío?}
+    MP_V -- No --> MP_Z
+    MP_V -- Sí --> MP_W{¿Es número válido y >= 0?}
+    MP_W -- Sí --> MP_X[Actualizar precio]
+    MP_W -- No --> MP_Y[Imprimir error, conservar anterior]
+    MP_X --> MP_Z[Imprimir: modificado correctamente]
+    MP_Y --> MP_Z
+    MP_Z --> MP_F2([Retorna True])
+end
+
+subgraph CE["clasificar_existencia"]
+    CE_A([Inicio]) --> CE_B{¿cantidad == 0?}
+    CE_B -- Sí --> CE_C([Retorna 'Agotado'])
+    CE_B -- No --> CE_D{¿cantidad menor a 5?}
+    CE_D -- Sí --> CE_E([Retorna 'Bajo stock'])
+    CE_D -- No --> CE_F([Retorna 'Suficiente'])
+end
+
+subgraph II["imprimir_inventario"]
+    II_A([Inicio]) --> II_B{¿Inventario vacío?}
+    II_B -- Sí --> II_C[Imprimir: no hay productos]
+    II_C --> II_D([Fin])
+    II_B -- No --> II_E[Recorrer cada producto]
+    II_E --> II_F[Llamar clasificar_existencia del producto]
+    II_F --> II_G[Imprimir clave, nombre, cantidad y estado]
+    II_G --> II_H{¿Quedan más productos?}
+    II_H -- Sí --> II_E
+    II_H -- No --> II_D
+end
+
+subgraph GR["generar_reporte"]
+    GR_A([Inicio]) --> GR_B{¿Inventario vacío?}
+    GR_B -- Sí --> GR_C[Imprimir: no hay productos]
+    GR_C --> GR_Z([Fin])
+    GR_B -- No --> GR_D[Imprimir fecha del reporte]
+    GR_D --> GR_E[Imprimir inventario actual]
+    GR_E --> GR_F[Iniciar registro de ventas]
+    GR_F --> GR_G[Para cada producto: pedir unidades vendidas]
+    GR_G --> GR_H{¿Entrada vacía?}
+    GR_H -- Sí --> GR_I[Unidades vendidas = 0]
+    GR_H -- No --> GR_J{¿Es entero válido, >= 0 y <= cantidad disponible?}
+    GR_J -- No --> GR_G
+    GR_J -- Sí --> GR_K[Usar unidades vendidas ingresadas]
+    GR_I --> GR_L[Restar unidades de cantidad]
+    GR_K --> GR_L
+    GR_L --> GR_M[Sumar a totales: unidades, ganado, utilidad]
+    GR_M --> GR_N{¿Quedan más productos?}
+    GR_N -- Sí --> GR_G
+    GR_N -- No --> GR_O[Imprimir inventario nuevo]
+    GR_O --> GR_P[Imprimir resumen: unidades, ganado, utilidad]
+    GR_P --> GR_Z
+end

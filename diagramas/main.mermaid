@@ -1,0 +1,16 @@
+flowchart TD
+    A([Inicio]) --> B[Mostrar menú]
+    B --> C{match opcion}
+    C -->|"case '1'"| D[Ingresar producto]
+    C -->|"case '2'"| E[Quitar producto]
+    C -->|"case '3'"| F[Modificar producto]
+    C -->|"case '4'"| G[Imprimir inventario]
+    C -->|"case '5'"| H[Generar reporte]
+    C -->|"case '6'"| I([Salir])
+    C -->|"case _"| J[Mostrar error de opción no válida]
+    D --> B
+    E --> B
+    F --> B
+    G --> B
+    H --> B
+    J --> B
