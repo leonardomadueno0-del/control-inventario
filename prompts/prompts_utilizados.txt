@@ -1,0 +1,30 @@
+IA utilizada:
+-Claude
+-Gemini
+
+Promps:
+"Ayúdame a diseñar un menú interactivo en consola en Python usando while true y match case para gestionar un inventario de productos (ingresar, quitar, modificar, listar y generar reporte)."
+
+"Crees que mi algoritmo cumple con todo lo que requiere el programa"
+
+"Que crees que podria añadir al algoritmo"
+
+"Mis diagramas de flujo son correctos"
+
+"porque no?"
+
+"Ahora?"
+
+"¿Cómo puedo implementar una función que clasifique el estado del stock de un producto según su cantidad (por ejemplo: Agotado, Bajo stock o Suficiente)?"
+
+"Ayúdame a calcular la utilidad total y los ingresos a partir de las unidades vendidas en un reporte, descontando las unidades vendidas del stock disponible."
+
+"Revisa que no tenga errores"
+
+"Crees que podría ser mas eficiente"
+
+"Dame la descripción del proyecto para GitHub"
+
+"Mi proyecto cumple con todos los requisitos requeridos?"
+
+"Resume el funcionamiento de cada función de mi módulo de inventario para entenderlo mas fácil y poderlo explicar."
