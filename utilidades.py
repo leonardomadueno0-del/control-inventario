@@ -75,7 +75,7 @@ def quitar_producto(inventario):
             encontrado = p
             break
 
-    if encontrado is None:
+    if encontrado == None:
         print("No se encontro un producto con esa clave.")
         return False
 
@@ -97,7 +97,7 @@ def modificar_producto(inventario):
             encontrado = p
             break
 
-    if encontrado is None:
+    if encontrado == None:
         print("No se encontro un producto con esa clave.")
         return False
 
