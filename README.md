@@ -52,3 +52,4 @@ Usé Claude (Anthropic) y Gemini como apoyo para este proyecto. Me ayudó a hace
 ---
 
 ## Video exposición en DRIVE
+https://drive.google.com/file/d/1SPbtORL59mihfB1GnASJFX8H7AEmsfGZ/view?usp=sharing
